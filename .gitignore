@@ -1,0 +1,9 @@
+
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
+.DS_Store
+/logo.jpeg
+/pond.jpeg
+/pond.mp4
