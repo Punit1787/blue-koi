@@ -1,19 +1,22 @@
-import type { Metadata, Viewport } from "next";
-import "@fontsource/gloock";
+import type { Metadata } from "next";
+import "@fontsource/gloock/400.css";
 import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
-
-const title = "BlueKoi: Swim upstream.";
-const description = "BlueKoi makes websites with their own way of moving.";
+import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title,
-  description,
-  icons: { icon: "/logo.jpeg" },
-  openGraph: { title, description, type: "website" },
+  title: `${SITE_CONFIG.name} — 3D Blue Koi & Pond`,
+  description: SITE_CONFIG.tagline,
 };
-export const viewport: Viewport = { themeColor: "#1438b8", viewportFit: "cover" };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }
